@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudExpense Lite – Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CloudExpense Lite</h1>
+      <p>Track your expenses</p>
+      <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+    </header>
+
+    <section id="dashboardSection">
+      <h2>Welcome, <span id="welcomeText">User</span></h2>
+
+      <div class="card">
+        <h3>Add Expense</h3>
+        <form id="expenseForm">
+          <label>Date</label>
+          <input type="date" id="expenseDate" required />
+          <label>Category</label>
+          <input type="text" id="expenseCategory" placeholder="Food, Travel, etc." required />
+          <label>Amount (₹)</label>
+          <input type="number" id="expenseAmount" min="1" required />
+          <button type="submit" class="btn">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Filter by Month</h3>
+        <input type="month" id="monthFilter" />
+        <button id="clearFilterBtn" class="btn btn-secondary small">Clear Filter</button>
+      </div>
+
+      <div class="card">
+        <h3>Expenses</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody"></tbody>
+        </table>
+        <div class="total">
+          Monthly Total: ₹<span id="monthlyTotal">0</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
